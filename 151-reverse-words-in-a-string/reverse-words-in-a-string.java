@@ -3,13 +3,7 @@ class Solution {
         s = s.trim();
         StringBuilder stb = new StringBuilder();
         for(int i = 0; i < s.length(); i++){
-            if(s.charAt(i) == ' '){
-                while(s.charAt(i) == ' '){
-                    i++;
-                }
-                stb.append(' ');
-                stb.append(s.charAt(i));
-            }else{
+            if(s.charAt(i) != ' ' || stb.charAt(stb.length() - 1) != ' '){
                 stb.append(s.charAt(i));
             }
         }
