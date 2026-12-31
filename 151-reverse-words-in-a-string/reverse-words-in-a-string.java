@@ -1,37 +1,42 @@
 class Solution {
     public String reverseWords(String s) {
-
-        StringBuilder ans = new StringBuilder();
-
-        int i = s.length() - 1;
-
-        while (i >= 0) {
-
-            while (i >= 0 && s.charAt(i) == ' ') {
-                i--;
+        s = s.trim();
+        StringBuilder stb = new StringBuilder();
+        for(int i = 0; i < s.length(); i++){
+            if(s.charAt(i) == ' '){
+                while(s.charAt(i) == ' '){
+                    i++;
+                }
+                stb.append(' ');
+                stb.append(s.charAt(i));
+            }else{
+                stb.append(s.charAt(i));
             }
-
-            if (i < 0) {
-                break;
-            }
-
-            int j = i;
-
-            while (j >= 0 && s.charAt(j) != ' ') {
-                j--;
-            }
-
-            if (ans.length() > 0) {
-                ans.append(' ');
-            }
-
-            for (int k = j + 1; k <= i; k++) {
-                ans.append(s.charAt(k));
-            }
-
-            i = j - 1;
         }
 
-        return ans.toString();
+        reverse(0, stb.length() - 1, stb);
+        
+        int left = 0;
+        for(int i = 0; i < stb.length(); i++){
+            if(stb.charAt(i) == ' '){
+                reverse(left, i - 1, stb);
+                left = i + 1;
+            }
+        }
+
+        reverse(left, stb.length() - 1, stb);
+
+        return stb.toString();
+
+    }
+
+    void reverse(int i, int j, StringBuilder stb){
+        while(i < j){
+            char temp = stb.charAt(i);
+            stb.setCharAt(i, stb.charAt(j));
+            stb.setCharAt(j, temp);
+            i++;
+            j--;
+        }
     }
 }
